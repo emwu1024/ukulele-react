@@ -23,10 +23,10 @@ export default function NewSongPage() {
   async function onSubmit(e) {
     e.preventDefault();
 
-    // When a post request is sent to the create url, we'll add a new record to the database.
+    // When a post request is sent to the create url, we'll add a new song to the database.
     const newPerson = { ...form };
 
-    await fetch("http://localhost:5050/record", {
+    await fetch("http://localhost:5050/song", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -45,7 +45,8 @@ export default function NewSongPage() {
   return (
     <div>
       <NavBar></NavBar>
-      <h3>Create New Record</h3>
+      <h1>BROKEN!!!!!!!!!!!</h1>
+      <h3>Create New Song</h3>
       <form onSubmit={onSubmit}>
         <div className="form-group">
           <label htmlFor="song-name">Song Name</label>

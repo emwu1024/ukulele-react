@@ -9,7 +9,7 @@ export default function EditSongPage() {
     name: "",
     position: "",
     level: "",
-    records: [],
+    songs: [],
   });
   const params = useParams();
   const navigate = useNavigate();
@@ -18,7 +18,7 @@ export default function EditSongPage() {
     async function fetchData() {
       const id = params.id.toString();
       const response = await fetch(
-        `http://localhost:5050/record/${params.id.toString()}`
+        `http://localhost:5050/song/${params.id.toString()}`
       );
 
       if (!response.ok) {
@@ -27,14 +27,14 @@ export default function EditSongPage() {
         return;
       }
 
-      const record = await response.json();
-      if (!record) {
-        window.alert(`Record with id ${id} not found`);
+      const song = await response.json();
+      if (!song) {
+        window.alert(`Song with id ${id} not found`);
         navigate("/");
         return;
       }
 
-      setForm(record);
+      setForm(song);
     }
 
     fetchData();
@@ -58,7 +58,7 @@ export default function EditSongPage() {
     };
 
     // This will send a post request to update the data in the database.
-    await fetch(`http://localhost:5050/record/${params.id}`, {
+    await fetch(`http://localhost:5050/song/${params.id}`, {
       method: "PATCH",
       body: JSON.stringify(editedPerson),
       headers: {
@@ -73,7 +73,7 @@ export default function EditSongPage() {
   return (
     <div>
       <NavBar></NavBar>
-      <h3>Update Record</h3>
+      <h3>Update Song</h3>
       <form onSubmit={onSubmit}>
         <div className="form-group">
           <label htmlFor="name">Name: </label>
@@ -144,7 +144,7 @@ export default function EditSongPage() {
         <div className="form-group">
           <input
             type="submit"
-            value="Update Record"
+            value="Update Song"
             className="btn btn-primary"
           />
         </div>

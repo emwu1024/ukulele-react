@@ -5,26 +5,26 @@ import { useParams, useNavigate } from "react-router";
    name: "",
    position: "",
    level: "",
-   records: [],
+   songs: [],
  });
  const params = useParams();
  const navigate = useNavigate();
   useEffect(() => {
    async function fetchData() {
      const id = params.id.toString();
-     const response = await fetch(`http://localhost:5000/record/${params.id.toString()}`);
+     const response = await fetch(`http://localhost:5000/song/${params.id.toString()}`);
       if (!response.ok) {
        const message = `An error has occurred: ${response.statusText}`;
        window.alert(message);
        return;
      }
-      const record = await response.json();
-     if (!record) {
-       window.alert(`Record with id ${id} not found`);
+      const song = await response.json();
+     if (!song) {
+       window.alert(`Song with id ${id} not found`);
        navigate("/");
        return;
      }
-      setForm(record);
+      setForm(song);
    }
     fetchData();
     return;
@@ -55,7 +55,7 @@ import { useParams, useNavigate } from "react-router";
   // This following section will display the form that takes input from the user to update the data.
  return (
    <div>
-     <h3>Update Record</h3>
+     <h3>Update Song</h3>
      <form onSubmit={onSubmit}>
        <div className="form-group">
          <label htmlFor="name">Name: </label>
@@ -120,7 +120,7 @@ import { useParams, useNavigate } from "react-router";
        <div className="form-group">
          <input
            type="submit"
-           value="Update Record"
+           value="Update Song"
            className="btn btn-primary"
          />
        </div>
